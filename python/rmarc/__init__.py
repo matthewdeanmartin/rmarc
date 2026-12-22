@@ -1,11 +1,20 @@
 # ruff: noqa
 
-try:
-    from rmarc._rmarc import version
+from importlib.metadata import PackageNotFoundError as _PackageNotFoundError
+from importlib.metadata import version as _version
 
-    __version__ = version()
-except ImportError:
-    __version__ = "5.3.1"
+# The installed package's own metadata, so it always matches the release. The Rust
+# crate's version in Cargo.toml is separate and is not bumped by releases.
+try:
+    __version__ = _version("rmarc")
+except _PackageNotFoundError:
+    __version__ = "0+unknown"
+
+
+def version() -> str:
+    """Return the installed rmarc version."""
+    return __version__
+
 
 from rmarc.constants import *
 from rmarc.exceptions import *

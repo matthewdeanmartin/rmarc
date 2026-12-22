@@ -97,8 +97,8 @@ dev = [
     "pytest-benchmark>=5.2.3",
     # pytest-benchmark 5.3 imports cpuinfo, while its dependency supplies cpuinfo2.
     "py-cpuinfo>=9",
-    "keepachangelog-manager-fork[fast]>=6.10.1; python_version < '3.15'",
-    "keepachangelog-manager-fork[stdlib]>=6.10.1; python_version >= '3.15'",
+    "keepachangelog-manager-fork[fast]>=6.11.0; python_version < '3.15'",
+    "keepachangelog-manager-fork[stdlib]>=6.11.0; python_version >= '3.15'",
 ]
 
 # Optional competitor backend for three-way benchmarks. It has no Windows
@@ -265,7 +265,7 @@ app_author = "matth"
 source_folder = "rmarc"
 
 # changelogmanager (keepachangelog-manager-fork) drives the release workflows.
-# See .github/workflows/create_draft_release.yml and release.yml.
+# See prepare_release.yml, create_draft_release.yml and release.yml in .github/workflows.
 [tool.changelogmanager.versioning]
 scheme = "semver"
 
