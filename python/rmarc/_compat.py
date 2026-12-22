@@ -4,6 +4,7 @@ import json as _json
 
 __all__ = ["HAS_LXML", "json_loads", "json_dumps"]
 
+
 def json_loads(data):
     # MARC control characters are technically invalid in JSON but occur in practice.
     return _json.loads(data, strict=False)
