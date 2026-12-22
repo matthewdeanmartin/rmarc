@@ -79,15 +79,15 @@ def test_xml_writer_collection_roundtrip(xml_backend):
     assert [record.as_dict() for record in decoded] == [sample_record().as_dict()] * 2
 
 
-@pytest.mark.parametrize("accelerated", [False, True], ids=["stdlib", "orjson"])
+@pytest.mark.parametrize("accelerated", [False, True], ids=["stdlib", "lxml"])
 def test_json_optional_import_and_control_character_fallback(monkeypatch, accelerated):
     """Load a private copy so disabling imports cannot poison other tests."""
     if accelerated:
-        pytest.importorskip("orjson")
+        pytest.importorskip("lxml")
     original_import = builtins.__import__
 
     def controlled_import(name, *args, **kwargs):
-        if not accelerated and name in {"orjson", "lxml.etree"}:
+        if not accelerated and name == "lxml.etree":
             raise ImportError("optional backend deliberately absent")
         return original_import(name, *args, **kwargs)
 
@@ -95,7 +95,7 @@ def test_json_optional_import_and_control_character_fallback(monkeypatch, accele
     spec = importlib.util.spec_from_file_location("isolated_compat", Path(_compat.__file__))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    assert module.HAS_ORJSON is accelerated
+    assert module.HAS_LXML is accelerated
     if not accelerated:
         assert module.lxml_ET is None
     for payload in ['{"value":"a\tb"}', b'{"value":"a\tb"}']:

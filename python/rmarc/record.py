@@ -13,7 +13,6 @@ import unicodedata
 import warnings
 from re import Pattern
 
-from rmarc._compat import HAS_ORJSON, json_dumps
 from rmarc.constants import DIRECTORY_ENTRY_LEN, END_OF_FIELD, END_OF_RECORD, LEADER_LEN, SUBFIELD_INDICATOR
 from rmarc.exceptions import (
     BadSubfieldCodeWarning,
@@ -427,8 +426,6 @@ class Record:
         return {"leader": str(self.leader), "fields": fields_list}
 
     def as_json(self, **kwargs) -> str:
-        if HAS_ORJSON and not kwargs:
-            return json_dumps(self.as_dict())
         return json.dumps(self.as_dict(), **kwargs)
 
     @property

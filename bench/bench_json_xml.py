@@ -47,18 +47,6 @@ def test_bench_json_decode_stdlib(benchmark, batch_json_bytes):
     benchmark(json.loads, batch_json_bytes)
 
 
-def test_bench_json_decode_orjson(benchmark, batch_json_bytes):
-    """Comparison: orjson.loads on raw JSON bytes."""
-    import pytest
-
-    try:
-        import orjson
-    except ImportError:
-        pytest.skip("orjson not installed")
-
-    benchmark(orjson.loads, batch_json_bytes)
-
-
 # ── JSON encode ────────────────────────────────────────────────────────────────
 
 
@@ -73,19 +61,6 @@ def test_bench_json_encode_stdlib(benchmark, one_record):
 
     d = one_record.as_dict()
     benchmark(json.dumps, d)
-
-
-def test_bench_json_encode_orjson(benchmark, one_record):
-    """Comparison: orjson.dumps on record.as_dict()."""
-    import pytest
-
-    try:
-        import orjson
-    except ImportError:
-        pytest.skip("orjson not installed")
-
-    d = one_record.as_dict()
-    benchmark(orjson.dumps, d)
 
 
 # ── JSON write ─────────────────────────────────────────────────────────────────

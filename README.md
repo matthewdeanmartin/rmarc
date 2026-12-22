@@ -16,8 +16,7 @@ pip install rmarc
 For faster JSON and XML processing, install the optional fast backends:
 
 ```bash
-pip install "rmarc[fast]"        # orjson (JSON) + lxml (XML)
-pip install "rmarc[fast-json]"   # orjson only
+pip install "rmarc[fast]"        # lxml (XML)
 pip install "rmarc[fast-xml]"    # lxml only
 ```
 
@@ -129,23 +128,16 @@ rmarc with Rust disabled (pure Python, equivalent to pymarc performance).
 | Read + iterate 1,000 records   | 266,589 us | 51,000 us | **5.2x**  |
 | Bulk read 100,000 records      | 18,337 ms  | 4,279 ms  | **4.3x**  |
 
-### Fast JSON and XML backends
+### Fast XML backend
 
-Installing `rmarc[fast]` enables additional acceleration for JSON and XML
+Installing `rmarc[fast]` enables additional acceleration for XML
 operations. The speedups below are measured against the stdlib-only path.
 
-#### JSON (`pip install "rmarc[fast-json]"` — uses [orjson](https://github.com/ijl/orjson))
+#### JSON
 
-| Operation            | stdlib | orjson | Speedup |
-|----------------------|--------|--------|---------|
-| JSON decode (batch)  | ~30 us | ~6 us  | **~5x** |
-| `record.as_json()`   | ~9 us  | ~5 us  | **~2x** |
-| `JSONWriter.write()` | ~9 us  | ~5 us  | **~2x** |
-
-orjson is a Rust-backed JSON library. It is used transparently whenever
-installed. If a JSON document contains MARC control characters that orjson
-rejects (technically invalid JSON but tolerated by some tools), rmarc
-automatically retries with stdlib `json` so nothing breaks.
+JSON uses the standard library. Releases up to 5.4.0 used orjson when it was installed;
+it was removed because its published security flaws have no fixed release. The
+`fast-json` extra still installs but adds nothing.
 
 #### XML (`pip install "rmarc[fast-xml]"` — uses [lxml](https://lxml.de))
 
@@ -174,7 +166,7 @@ replacement for `xml.etree.ElementTree`.
 
 - Field/Record/Subfield object construction (the API layer)
 - XML parsing/serialization — accelerated by lxml when installed
-- JSON handling — accelerated by orjson when installed
+- JSON handling
 - Convenience properties (title, isbn, author, etc.)
 - Unknown encodings (cp1251, etc.) — returned as raw bytes for Python's codec system
 

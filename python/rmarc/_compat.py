@@ -1,36 +1,16 @@
-"""Optional fast-library detection for JSON and XML acceleration."""
+"""Optional fast-library detection for XML acceleration, and shared JSON helpers."""
 
-__all__ = ["HAS_ORJSON", "HAS_LXML", "json_loads", "json_dumps"]
+import json as _json
 
-try:
-    import orjson as _orjson
+__all__ = ["HAS_LXML", "json_loads", "json_dumps"]
 
-    HAS_ORJSON = True
+def json_loads(data):
+    # MARC control characters are technically invalid in JSON but occur in practice.
+    return _json.loads(data, strict=False)
 
-    def json_loads(data):
-        # orjson is strict about control characters; fall back to stdlib for those.
-        try:
-            return _orjson.loads(data)
-        except _orjson.JSONDecodeError:
-            import json as _json_fallback
 
-            text = data.decode() if isinstance(data, bytes) else data
-            return _json_fallback.loads(text, strict=False)
-
-    def json_dumps(obj) -> str:
-        return _orjson.dumps(obj).decode()
-
-except ImportError:
-    import json as _json
-
-    HAS_ORJSON = False
-
-    def json_loads(data):
-        text = data.decode() if isinstance(data, bytes) else data
-        return _json.loads(text, strict=False)
-
-    def json_dumps(obj) -> str:
-        return _json.dumps(obj, separators=(",", ":"))
+def json_dumps(obj) -> str:
+    return _json.dumps(obj)
 
 
 lxml_ET = None

@@ -25,7 +25,7 @@ uv run pytest test_pymarc/
 ### Optional fast backends (dev)
 
 ```bash
-make fast          # install orjson + lxml into the dev venv
+make fast          # install lxml into the dev venv
 make fast-uninstall  # remove them
 ```
 
@@ -65,7 +65,7 @@ uv run pytest bench/ --benchmark-compare
 
 ```
 python/rmarc/           # Python API layer (pymarc-compatible)
-├── _compat.py          # Optional fast-backend detection (orjson, lxml)
+├── _compat.py          # Optional fast-backend detection (lxml)
 ├── record.py           # Record class, decode_marc, as_marc
 ├── field.py            # Field, Subfield, Indicators
 ├── reader.py           # MARCReader, JSONReader, MARCMakerReader

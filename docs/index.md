@@ -18,8 +18,7 @@ pip install rmarc
 For faster JSON and XML processing, install the optional fast backends:
 
 ```bash
-pip install "rmarc[fast]"        # orjson (JSON) + lxml (XML)
-pip install "rmarc[fast-json]"   # orjson only
+pip install "rmarc[fast]"        # lxml (XML)
 pip install "rmarc[fast-xml]"    # lxml only
 ```
 

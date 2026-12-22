@@ -1,4 +1,4 @@
-"""Tests for fast JSON/XML serialization via optional orjson/lxml backends.
+"""Tests for fast JSON/XML serialization via the standard library and the optional lxml backend.
 
 These tests verify that:
 1. The _compat module correctly detects available libraries.
@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 import rmarc
 from rmarc import Field, Indicators, JSONReader, JSONWriter, MARCReader, Record, Subfield, XMLWriter
-from rmarc._compat import HAS_LXML, HAS_ORJSON, json_dumps, json_loads
+from rmarc._compat import HAS_LXML, json_dumps, json_loads
 from rmarc.marcxml import map_xml, parse_xml_to_array, record_to_xml, record_to_xml_node
 
 from test_pymarc import fixture_path
@@ -39,9 +39,6 @@ def _make_record():
 
 class TestCompatModule(unittest.TestCase):
     """Tests for _compat capability detection."""
-
-    def test_has_orjson_is_bool(self):
-        self.assertIsInstance(HAS_ORJSON, bool)
 
     def test_has_lxml_is_bool(self):
         self.assertIsInstance(HAS_LXML, bool)
@@ -362,16 +359,7 @@ class TestBackendReported(unittest.TestCase):
     def test_compat_importable(self):
         from rmarc import _compat
 
-        self.assertTrue(hasattr(_compat, "HAS_ORJSON"))
         self.assertTrue(hasattr(_compat, "HAS_LXML"))
-
-    def test_orjson_consistent_with_import(self):
-        try:
-            import orjson  # noqa: F401
-
-            self.assertTrue(HAS_ORJSON)
-        except ImportError:
-            self.assertFalse(HAS_ORJSON)
 
     def test_lxml_consistent_with_import(self):
         try:
