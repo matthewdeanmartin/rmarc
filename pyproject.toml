@@ -1,6 +1,6 @@
 [project]
 name = "rmarc"
-version = "5.4.0"
+version = "5.4.1"
 description = "A pymarc-compatible MARC21 record library with optional Rust acceleration."
 readme = "README.md"
 authors = [{ name = "Matthew Martin", email = "matthewdeanmartin@gmail.com" }]

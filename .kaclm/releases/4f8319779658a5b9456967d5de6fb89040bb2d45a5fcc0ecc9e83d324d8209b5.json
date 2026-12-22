@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "tag": "v5.4.1",
+  "version": "5.4.1",
+  "base_sha": "7152c8e7094f6af5fbfad58bc3dbbc334d536f5a",
+  "component": "default",
+  "repository": "matthewdeanmartin/rmarc",
+  "release_id": null,
+  "tag_sha": "",
+  "changelog": "CHANGELOG.md",
+  "version_files": [
+    "pyproject.toml",
+    "uv.lock"
+  ]
+}
